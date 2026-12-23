@@ -129,7 +129,7 @@ FOOTER = f"""<section class="closer">
       </div>
       <div class="foot-base">
         <span>© <span data-year>2026</span> TEAM CareForce. Our caregivers train at <a href="https://www.ignitehealthcareinstitute.com/">Ignite Healthcare Institute</a>.</span>
-        <span>Website by Amplify</span>
+        <span>Website by Amplify Marketing</span>
       </div>
     </div>
   </div>

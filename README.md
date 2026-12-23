@@ -1,6 +1,6 @@
 # TEAM CareForce website
 
-Static site for TEAM CareForce (in-home CNA care, South Carolina). Built by Amplify.
+Static site for TEAM CareForce (in-home CNA care, South Carolina). Built by Amplify Marketing.
 
 - Edit page content in `src/*.html`, then run `python3 build.py` to regenerate `site/`.
 - `site/styles.css` holds all styles.
