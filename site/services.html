@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx');</script>
+<script src="motion.js" defer onerror="document.documentElement.classList.remove('fx')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +24,7 @@
   <div class="wrap header-row">
     <nav class="nav nav-l" aria-label="Main"><a href="index.html">Home</a><a href="services.html" aria-current="page">Services</a><a href="our-team.html">Our TEAM</a><a href="families.html">For Families</a><a href="contact.html">Contact</a></nav>
     <a class="brand" href="index.html" aria-label="TEAM CareForce home">
-      <svg class="mark" viewBox="0 16 240 120" aria-hidden="true"><g stroke="#FBF8F5" stroke-width="2.5" stroke-linejoin="round"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#5E677C"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#8F98AB"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#B4BBC9"/><g transform="translate(240 0) scale(-1 1)"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#5E677C"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#8F98AB"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#B4BBC9"/></g><path d="M120 128C120 128 84 104 84 80C84 66 94 57 105 57C112 57 117 61 120 66C123 61 128 57 135 57C146 57 156 66 156 80C156 104 120 128 120 128Z" fill="#C62834" stroke-width="3"/></g></svg>
+      <svg class="mark" viewBox="0 16 240 120" aria-hidden="true"><g stroke="#FBF8F5" stroke-width="2.5" stroke-linejoin="round"><g class="wing"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#5E677C"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#8F98AB"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#B4BBC9"/></g><g transform="translate(240 0) scale(-1 1)"><g class="wing"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#5E677C"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#8F98AB"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#B4BBC9"/></g></g><g class="heart"><path d="M120 128C120 128 84 104 84 80C84 66 94 57 105 57C112 57 117 61 120 66C123 61 128 57 135 57C146 57 156 66 156 80C156 104 120 128 120 128Z" fill="#C62834" stroke-width="3"/></g></g></svg>
       <span class="brand-word"><span class="b-team">Team</span><span class="b-cf">CareForce</span></span>
     </a>
     <div class="header-cta">
@@ -116,7 +118,7 @@
   <div class="foot-inner">
     <div class="wrap">
       <div class="foot-brand">
-        <svg class="mark" viewBox="0 16 240 120" aria-hidden="true"><g stroke="#1F2638" stroke-width="2.5" stroke-linejoin="round"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#F1F3F7"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#C3C9D5"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#8F98AB"/><g transform="translate(240 0) scale(-1 1)"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#F1F3F7"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#C3C9D5"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#8F98AB"/></g><path d="M120 128C120 128 84 104 84 80C84 66 94 57 105 57C112 57 117 61 120 66C123 61 128 57 135 57C146 57 156 66 156 80C156 104 120 128 120 128Z" fill="#C62834" stroke-width="3"/></g></svg>
+        <svg class="mark" viewBox="0 16 240 120" aria-hidden="true"><g stroke="#1F2638" stroke-width="2.5" stroke-linejoin="round"><g class="wing"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#F1F3F7"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#C3C9D5"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#8F98AB"/></g><g transform="translate(240 0) scale(-1 1)"><g class="wing"><path d="M146 76C170 52 200 36 232 28C222 48 196 66 150 86Z" fill="#F1F3F7"/><path d="M148 86C172 74 196 66 222 62C210 78 188 90 146 98Z" fill="#C3C9D5"/><path d="M144 96C166 92 188 92 206 94C194 106 176 110 142 108Z" fill="#8F98AB"/></g></g><g class="heart"><path d="M120 128C120 128 84 104 84 80C84 66 94 57 105 57C112 57 117 61 120 66C123 61 128 57 135 57C146 57 156 66 156 80C156 104 120 128 120 128Z" fill="#C62834" stroke-width="3"/></g></g></svg>
         <span class="brand-word"><span class="b-team">Team</span><span class="b-cf">CareForce</span></span>
         <p class="acro"><b>T</b>ogether · <b>E</b>mpowering · <b>A</b>dult · <b>M</b>ilestones</p>
       </div>

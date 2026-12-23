@@ -233,7 +233,7 @@ figcaption { font-size: .92rem; color: var(--slate); margin-top: .9rem; text-ali
 .call-card h2 { font-size: 2rem; }
 .call-card p { color: #C3C9D5; }
 .call-card .big-phone { font: 800 clamp(1.7rem, 3vw, 2.3rem)/1 var(--sans); color: #fff; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
-.call-card .big-phone .tbd { color: #4A3B00; }
+html:not([data-live]) .call-card .big-phone .tbd { color: #4A3B00; }
 .call-card ul { list-style: none; margin: .4rem 0 0; padding: 1.2rem 0 0; display: grid; gap: .65rem; border-top: 1px dashed rgba(255,255,255,.25); width: 100%; }
 .call-card li { color: #E4E7ED; }
 .call-card a { color: #fff; }
@@ -398,3 +398,86 @@ fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .55rem; }
 /* stock fillers (temporary) */
 .ph.pic-in { display: block; position: relative; padding: 0; overflow: hidden; background: var(--blush); }
 .ph.pic-in > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; border-radius: inherit; aspect-ratio: auto; }
+
+
+/* ---------- motion (with motion.js) ----------
+   Everything here starts hidden or offset and settles into the design above.
+   .fx is only on <html> when scripts run and the visitor hasn't asked for reduced motion.
+   Adapted from Uberdesigner: Instant Study (developing photos), Deep End (photos landing,
+   handwriting), Morula (words lit by scroll) and the Blur In text animation. */
+@media screen {
+  .fx { --soft: cubic-bezier(.22, 1, .36, 1); --bounce: cubic-bezier(.34, 1.5, .64, 1); }
+
+  /* headline: words come into focus */
+  .fx h1 .w { display: inline-block; opacity: 0; filter: blur(.14em); translate: 0 .18em; }
+  .fx h1.in .w { opacity: 1; filter: none; translate: none; transition: opacity .8s, filter .8s, translate .9s var(--soft); transition-delay: calc(var(--i) * 90ms); }
+
+  /* handwriting: written left to right, then the underline is drawn */
+  .fx .script:not(.in), .fx h1:not(.in) .hand { clip-path: inset(-30% 104% -40% -4%); }
+  .fx .script.in { animation: write .9s cubic-bezier(.5, .1, .3, 1) backwards; }
+  .fx h1.in .hand { animation: write 1s cubic-bezier(.5, .1, .3, 1) backwards; animation-delay: calc(var(--n) * 90ms + .15s); }
+  .fx h1:not(.in) .hand::after { clip-path: inset(0 100% 0 0); }
+  .fx h1.in .hand::after { animation: draw .6s ease-out backwards; animation-delay: calc(var(--n) * 90ms + 1s); }
+  @keyframes write { from { clip-path: inset(-30% 104% -40% -4%); } to { clip-path: inset(-30% -6% -40% -4%); } }
+  @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  /* photo frames rise into place while the photo settles inside */
+  .fx :is(.arches, .hero-strip, .mosaic) > * { opacity: 0; translate: 0 44px; }
+  .fx :is(.arches, .hero-strip, .mosaic).in > * { opacity: 1; translate: none; transition: opacity .7s, translate 1.1s var(--soft); transition-delay: calc(var(--i) * 130ms); }
+  .fx :is(.arches, .hero-strip, .mosaic) .ph > img { scale: 1.2; }
+  .fx :is(.arches, .hero-strip, .mosaic).in .ph > img { transition: scale 1.8s var(--soft); transition-delay: calc(var(--i) * 130ms); }
+  .fx :is(.arches, .hero-strip).in .ph > img, .fx .story .arch .ph > img { scale: 1.07; }
+  .fx .mosaic.in .ph > img { scale: 1; }
+
+  /* polaroids: land on the page, then develop */
+  .fx .polaroid { opacity: 0; translate: 0 -34px; scale: 1.08; }
+  .fx .polaroid.in { opacity: 1; translate: none; scale: 1; transition: opacity .4s, translate .8s var(--soft), scale .8s var(--soft), transform .25s; transition-delay: calc(var(--i, 0) * 180ms), calc(var(--i, 0) * 180ms), calc(var(--i, 0) * 180ms), 0s; }
+  .fx .polaroid .ph::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 30% 25%, #46525a, #2c363d 75%); }
+  .fx .polaroid.in .ph::after { opacity: 0; transition: opacity 2.4s ease-in-out; transition-delay: calc(var(--i, 0) * 180ms + .5s); }
+  .fx .polaroid.in .ph > img { animation: develop 4s linear backwards; animation-delay: calc(var(--i, 0) * 180ms + .5s); }
+  .fx .polaroid figcaption { clip-path: inset(0 100% 0 0); }
+  .fx .polaroid.in figcaption { clip-path: inset(0); transition: clip-path .9s ease-in-out; transition-delay: calc(var(--i, 0) * 180ms + 1.6s); }
+  @keyframes develop {
+    from { filter: grayscale(1) brightness(.55) contrast(.55); }
+    45% { filter: grayscale(.9) brightness(.85) contrast(.8); }
+    to { filter: grayscale(0) brightness(1) contrast(1); }
+  }
+
+  /* T, E, A, M and the trust seals pop in, in order */
+  .fx :is(.team-row .L, .seal .ring) { scale: .5; opacity: 0; }
+  .fx :is(.team-row.in .L, .seal-row.in .ring) { scale: 1; opacity: 1; transition: scale .7s var(--bounce), opacity .3s; transition-delay: calc(var(--i) * 160ms); }
+  .fx .seal-row.in .ring::after { animation: turn 3s var(--soft) backwards; animation-delay: calc(var(--i) * 160ms); }
+  @keyframes turn { from { rotate: -120deg; } }
+
+  /* steps: the dotted path is drawn from one number to the next */
+  .fx .path::before { clip-path: inset(-2px 100% -2px 0); }
+  .fx .path.in::before { clip-path: inset(-2px 0); transition: clip-path 1.5s ease-in-out .3s; }
+  .fx .path > div::before { scale: .4; opacity: 0; }
+  .fx .path.in > div::before { scale: 1; opacity: 1; transition: scale .6s var(--bounce), opacity .25s; transition-delay: calc(var(--i) * 700ms + 100ms); }
+
+  /* quote: words light up as you scroll */
+  .fx .quote blockquote .w { opacity: .2; transition: opacity .5s; }
+  .fx .quote blockquote .w.lit { opacity: 1; }
+
+  /* logo: wings open, heart beats twice */
+  .fx .mark :is(.wing, .heart) { transform-origin: 120px 96px; }
+  .fx .brand .mark .wing, .fx .quote .mark.in .wing, .fx .brand:hover .wing { animation: wings 1.2s var(--soft) .2s backwards; }
+  .fx .brand .mark .heart, .fx .quote .mark.in .heart { animation: beat 1.3s ease-in-out .7s; }
+  .fx .brand:hover .mark .heart { animation: beat-again 1.3s ease-in-out; }
+  .fx .brand:hover .mark .wing { animation: flutter .9s ease-in-out; }
+  @keyframes wings { from { transform: rotate(38deg) scale(.6); opacity: 0; } }
+  @keyframes flutter { 30%, 75% { transform: rotate(9deg); } 50% { transform: rotate(-3deg); } }
+  @keyframes beat { 15%, 50% { transform: scale(1.14); } 32%, 70% { transform: scale(1); } }
+  @keyframes beat-again { 15%, 50% { transform: scale(1.14); } 32%, 70% { transform: scale(1); } }
+
+  /* closing card: the wave draws across */
+  .fx .closer-wave { clip-path: inset(0 100% 0 0); }
+  .fx .closer-card.in .closer-wave { clip-path: inset(0); transition: clip-path 1.6s ease-in-out .2s; }
+
+  /* small touches */
+  .fx .btn svg { transition: translate .25s var(--soft); }
+  .fx .btn:hover svg:last-child:not(:first-child) { translate: 4px 0; }
+  .fx .faq { interpolate-size: allow-keywords; }
+  .fx .faq details::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+  .fx .faq details[open]::details-content { height: auto; }
+}
