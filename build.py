@@ -41,7 +41,7 @@ def mark(stroke="#FBF8F5", a="#5E677C", b="#8F98AB", c="#B4BBC9", cls="mark", la
     w = WING.format(a=a, b=b, c=c)
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     return (f'<svg class="{cls}" viewBox="0 16 240 120" {aria}><g stroke="{stroke}" stroke-width="2.5" stroke-linejoin="round">'
-            f'{w}<g transform="translate(240 0) scale(-1 1)">{w}</g>{HEART}</g></svg>')
+            f'<g class="wing">{w}</g><g transform="translate(240 0) scale(-1 1)"><g class="wing">{w}</g></g><g class="heart">{HEART}</g></g></svg>')
 
 
 MARK_LIGHT = mark()
@@ -172,7 +172,9 @@ HEAD = """<meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="styles.css">"""
+<link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx');</script>
+<script src="motion.js" defer onerror="document.documentElement.classList.remove('fx')"></script>"""
 
 SCHEMA = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeHealthCareService","name":"TEAM CareForce","slogan":"Together Empowering Adult Milestones","areaServed":"South Carolina"}</script>"""
 
